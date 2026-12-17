@@ -6,10 +6,12 @@ if (!uri) {
 }
 
 // 개발 중 코드가 다시 로드될 때마다 연결이 새로 생기지 않도록 전역에 보관
-let clientPromise = globalThis._mongoClientPromise;
-if (!clientPromise) {
-  clientPromise = new MongoClient(uri).connect();
-  globalThis._mongoClientPromise = clientPromise;
-}
+const globalForMongo = globalThis as typeof globalThis & {
+  _mongoClientPromise?: Promise<MongoClient>;
+};
+
+const clientPromise: Promise<MongoClient> =
+  globalForMongo._mongoClientPromise ?? new MongoClient(uri).connect();
+globalForMongo._mongoClientPromise = clientPromise;
 
 export default clientPromise;

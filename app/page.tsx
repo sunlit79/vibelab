@@ -1,17 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CountResponse } from "@/lib/types";
+
+async function requestCount(method: "GET" | "POST"): Promise<number> {
+  const res = await fetch("/api/count", { method });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data: CountResponse = await res.json();
+  return data.cnt;
+}
 
 export default function Home() {
-  const [cnt, setCnt] = useState(null);
+  const [cnt, setCnt] = useState<number | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
   // 처음 열 때 MongoDB에 저장된 숫자 불러오기
   useEffect(() => {
-    fetch("/api/count")
-      .then((res) => (res.ok ? res.json() : Promise.reject(res)))
-      .then((data) => setCnt(data.cnt))
+    requestCount("GET")
+      .then(setCnt)
       .catch(() => setError("숫자를 불러오지 못했습니다."));
   }, []);
 
@@ -20,10 +27,7 @@ export default function Home() {
     setPending(true);
     setError("");
     try {
-      const res = await fetch("/api/count", { method: "POST" });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      setCnt(data.cnt);
+      setCnt(await requestCount("POST"));
     } catch {
       setError("저장하지 못했습니다. 잠시 후 다시 눌러 주세요.");
     } finally {
