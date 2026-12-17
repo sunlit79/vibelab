@@ -1,0 +1,69 @@
+:root {
+  --bg: #f6f7f4;
+  --ink: #1d2a24;
+  --sub: #56645c;
+  --line: #d5dbd3;
+  --accent: #1f7a4d;
+  --accent-ink: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131a16;
+    --ink: #eaf0eb;
+    --sub: #a3b1a8;
+    --line: #2c3831;
+    --accent: #63c693;
+    --accent-ink: #0e1511;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+main { max-width: 680px; margin: 0 auto; padding: 96px 24px 64px; }
+h1 { margin: 0 0 12px; font-size: clamp(44px, 10vw, 72px); line-height: 1.05; letter-spacing: -0.03em; }
+p { margin: 0; }
+.lead { font-size: 19px; color: var(--sub); }
+
+.counter {
+  margin-top: 48px;
+  padding: 32px 0;
+  border-block: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.counter-label { display: block; color: var(--sub); font-size: 15px; }
+.counter-value {
+  display: block;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.counter button {
+  min-width: 160px;
+  padding: 16px 28px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+.counter button:hover { opacity: 0.9; }
+.counter button:active { transform: scale(0.97); }
+.counter button:disabled { opacity: 0.6; cursor: wait; }
+.counter button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.error { margin-top: 16px; color: #c0392b; font-size: 15px; }
